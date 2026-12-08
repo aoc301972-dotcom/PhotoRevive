@@ -1,0 +1,119 @@
+name: Build Windows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Publish a release with this version (e.g. v1.0). Leave empty to only build."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      PYTHONIOENCODING: utf-8
+      QT_QPA_PLATFORM: offscreen
+      QT_QPA_FONTDIR: C:\Windows\Fonts
+      PHOTOREVIVE_MODELS: ${{ github.workspace }}\models_cache
+      PHOTOREVIVE_CPU: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Test image processing + GUI (Arabic and English)
+        run: |
+          python tests/smoke_test.py --gui --shots shots
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          $env:PHOTOREVIVE_LANG="en"; python tests/smoke_test.py --gui --shots shots
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Restore AI models cache
+        uses: actions/cache@v4
+        with:
+          path: models_cache
+          key: models-v1-${{ hashFiles('app/ai.py') }}
+          restore-keys: models-v1-
+
+      - name: Test AI models (download + run on CPU)
+        run: |
+          python tests/smoke_test.py --models --gui --gui-ai --shots shots
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots/
+
+      - name: Build exe (PyInstaller)
+        run: >
+          pyinstaller --noconfirm --clean --windowed
+          --name PhotoRevive
+          --icon app/icon.ico
+          --add-data "app/icon.ico;."
+          --collect-binaries onnxruntime
+          --collect-submodules onnxruntime.capi
+          app/main.py
+
+      - name: Check exe works
+        shell: pwsh
+        run: |
+          $out = "$env:RUNNER_TEMP\selftest.txt"
+          Start-Process "dist\PhotoRevive\PhotoRevive.exe" -ArgumentList "--selftest", $out -Wait
+          Get-Content $out
+          if (-not (Select-String -Path $out -Pattern "^OK$" -Quiet)) { Write-Error "selftest failed"; exit 1 }
+          $env:QT_QPA_PLATFORM = ""
+          $p = Start-Process "dist\PhotoRevive\PhotoRevive.exe" -PassThru
+          Start-Sleep -Seconds 15
+          if ($p.HasExited) { Write-Error "exe exited early (code $($p.ExitCode))"; exit 1 }
+          Stop-Process -Id $p.Id -Force
+          Write-Host "exe is running OK"
+
+      - name: Build installer (Inno Setup)
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer.iss
+
+      - name: Zip portable version
+        shell: pwsh
+        run: Compress-Archive -Path "dist\PhotoRevive\*" -DestinationPath "PhotoRevive_portable.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhotoRevive-windows
+          path: |
+            installer_output/PhotoRevive_Setup.exe
+            PhotoRevive_portable.zip
+
+      - name: Publish release
+        if: inputs.release != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release }}
+          name: PhotoRevive ${{ inputs.release }}
+          target_commitish: ${{ github.sha }}
+          body: |
+            **PhotoRevive_Setup.exe**: ملف التثبيت
+            **PhotoRevive_portable.zip**: نسخة محمولة؛ فك الضغط وشغّل PhotoRevive.exe
+
+            نماذج الذكاء الاصطناعي تُحمَّل تلقائياً عند أول استخدام لكل ميزة.
+          files: |
+            installer_output/PhotoRevive_Setup.exe
+            PhotoRevive_portable.zip
