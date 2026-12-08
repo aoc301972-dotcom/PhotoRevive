@@ -336,36 +336,44 @@ def detect_scratches(img, sensitivity=50, dust=True, lines=True):
     """
     كشف الخدوش الرفيعة والبقع والغبار. يعيد قناعاً (255 = تالف).
     sensitivity من 1 (أقل) إلى 100 (أكثر).
+    الفكرة: الفرق بين الصورة ونسخة «منظّفة» بالمرشح الوسيط يُظهر العيوب الصغيرة الحادة
+    (نقاط وخطوط رفيعة)، ثم نُبقي فقط الأشكال التي تشبه الغبار أو الخدوش.
     """
     bgr, _ = split_alpha(img)
     g = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
     h, w = g.shape
-    scale = max(h, w) / 1500.0
-    k = max(3, int(round(5 * max(scale, 0.6))) | 1)
-    thr = np.interp(sensitivity, [1, 100], [60, 12])
+    scale = max(1.0, max(h, w) / 1200.0)
+    k = int(7 * scale) | 1
+    k = min(k, 31)
+    gf = g.astype(np.float32)
+    clean = cv2.medianBlur(g, k).astype(np.float32)
+    resid = gf - clean
+    # مستوى التشويش الطبيعي في الصورة (تقدير قوي بالانحراف المطلق الوسيط)
+    noise = float(np.median(np.abs(resid))) * 1.4826 + 1.0
+    factor = float(np.interp(sensitivity, [1, 100], [7.0, 2.6]))
+    thr = max(12.0, factor * noise)
+    # في المناطق كثيرة التفاصيل (شعر، أوراق شجر) نرفع العتبة حتى لا نعدّ التفاصيل الحقيقية خدوشاً
+    win = int(25 * scale) | 1
+    local = np.sqrt(cv2.blur(resid * resid, (win, win)))
+    local_thr = np.maximum(thr, local * np.interp(sensitivity, [1, 100], [3.2, 2.0]))
+    cand = (np.abs(resid) > local_thr).astype(np.uint8) * 255
+    # وصل أجزاء الخط الواحد المتقطعة
+    cand = cv2.morphologyEx(cand, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
 
-    mask = np.zeros_like(g)
-    se = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
-    # خدوش وبقع فاتحة على خلفية داكنة، وخدوش داكنة على خلفية فاتحة
-    tophat = cv2.morphologyEx(g, cv2.MORPH_TOPHAT, se)
-    blackhat = cv2.morphologyEx(g, cv2.MORPH_BLACKHAT, se)
-    resp = np.maximum(tophat, blackhat)
-    cand = (resp > thr).astype(np.uint8) * 255
-
-    # إبقاء الأشكال الرفيعة الطويلة (خدوش) والنقاط الصغيرة (غبار) فقط
     n, lab, stats, _ = cv2.connectedComponentsWithStats(cand, 8)
-    max_dust = int(60 * max(scale, 0.6) ** 2)
+    max_dust = int(80 * scale * scale)
+    min_line = 20 * scale
     keep = np.zeros(n, dtype=bool)
     for i in range(1, n):
         x, y, ww, hh, area = stats[i]
         longest = max(ww, hh)
-        fill = area / float(ww * hh)
-        if dust and area <= max_dust:
+        thick = area / max(longest, 1)
+        if dust and 2 <= area <= max_dust and longest <= 12 * scale:
             keep[i] = True
-        elif lines and longest >= 12 * max(scale, 0.6) and fill < 0.35:
+        elif lines and longest >= min_line and thick <= 4 * scale:
             keep[i] = True
-    mask = (keep[lab]).astype(np.uint8) * 255
-    mask = cv2.dilate(mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)), iterations=1)
+    mask = keep[lab].astype(np.uint8) * 255
+    mask = cv2.dilate(mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)), iterations=1)
     return mask
 
 

@@ -32,10 +32,20 @@ def quantize(img, k=8, seed=1):
     return centers.astype(np.uint8)[out].reshape(h, w, 3)
 
 
-def _edges(img, block=9, c=2, blur=5):
+def _edges(img, block=9, c=2, blur=5, min_area=None):
+    """خطوط الحبر: أبيض = لا خط، أسود = خط. تُحذف النقاط الصغيرة المتناثرة."""
     g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     g = cv2.medianBlur(g, blur | 1)
-    return cv2.adaptiveThreshold(g, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY, block | 1, c)
+    e = cv2.adaptiveThreshold(g, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY, block | 1, c)
+    s = max(1.0, _scale(img))
+    if min_area is None:
+        min_area = int(30 * s * s)
+    ink = 255 - e
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(ink, 8)
+    small = stats[:, cv2.CC_STAT_AREA] < min_area
+    small[0] = False
+    ink[small[lab]] = 0
+    return 255 - ink
 
 
 def _smooth(img, passes=5):
@@ -54,9 +64,9 @@ def _smooth(img, passes=5):
 def cartoon_classic(img, colors=8, edge=9):
     """كرتون كلاسيكي: ألوان مسطحة وخطوط سوداء."""
     s = max(1.0, _scale(img))
-    smooth = _smooth(img, 6)
+    smooth = _smooth(img, 7)
     flat = quantize(smooth, colors)
-    e = _edges(img, int(edge * s), 2, int(5 * s))
+    e = _edges(smooth, int(edge * s), 3, int(7 * s))
     return cv2.bitwise_and(flat, flat, mask=e)
 
 
@@ -95,7 +105,7 @@ def comic(img, colors=6):
     dots = (dist < (1 - g) * 0.9) & (g < 0.6)
     out = flat.copy()
     out[dots] = (out[dots].astype(np.float32) * 0.45).astype(np.uint8)
-    e = _edges(img, int(9 * s), 3, int(7 * s))
+    e = _edges(smooth, int(9 * s), 3, int(7 * s))
     e = cv2.erode(e, np.ones((2, 2), np.uint8))
     return cv2.bitwise_and(out, out, mask=e)
 
@@ -217,7 +227,7 @@ def oil_painting(img, brush=6):
 def pixel_art(img, pixel=12, colors=16):
     """فن البكسل (ألعاب 8-بت)."""
     h, w = img.shape[:2]
-    p = max(2, int(pixel * max(1.0, max(h, w) / 1000.0)))
+    p = max(2, int(max(h, w) / (1200 / pixel)))   # نحو 100 مربع على الضلع الأطول
     small = cv2.resize(img, (max(1, w // p), max(1, h // p)), interpolation=cv2.INTER_AREA)
     small = quantize(small, colors)
     return cv2.resize(small, (w, h), interpolation=cv2.INTER_NEAREST)

@@ -563,7 +563,7 @@ class MainWindow(QMainWindow):
         it.setData(Qt.UserRole, None)
         self.fx_list.addItem(it)
         for key in ("anime_hayao", "anime_shinkai"):
-            it = QListWidgetItem("✦ " + T(ai.MODELS[key]["title"]))
+            it = QListWidgetItem("✦ " + T(ai.MODELS[key]["short"]))
             it.setData(Qt.UserRole, key)
             it.setToolTip(T("ذكاء اصطناعي — يُحمّل النموذج (4 MB) عند أول استخدام"))
             self.fx_list.addItem(it)
@@ -1523,7 +1523,7 @@ class BatchDialog(QDialog):
         self.effect = QComboBox()
         self.effect.addItem(T("بدون تأثير فني"), None)
         for key in ("anime_hayao", "anime_shinkai"):
-            self.effect.addItem("✦ " + T(ai.MODELS[key]["title"]), key)
+            self.effect.addItem("✦ " + T(ai.MODELS[key]["short"]), key)
         for key, (name, _) in effects.EFFECTS.items():
             self.effect.addItem(T(name), key)
         self.amount = SliderRow("قوة التأثير", 0, 100, 100, "%")

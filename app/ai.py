@@ -64,12 +64,12 @@ MODELS = {
     "anime_hayao": {
         "file": "AnimeGANv3_Hayao_36.onnx",
         "urls": ["https://github.com/TachibanaYoshino/AnimeGANv3/releases/download/v1.1.0/AnimeGANv3_Hayao_36.onnx"],
-        "mb": 4, "title": "أنمي — أسلوب هاياو (ألوان ريفية دافئة)", "group": "art",
+        "mb": 4, "title": "أنمي — أسلوب هاياو (ألوان ريفية دافئة)", "short": "أنمي — أسلوب هاياو", "group": "art",
     },
     "anime_shinkai": {
         "file": "AnimeGANv3_Shinkai_37.onnx",
         "urls": ["https://github.com/TachibanaYoshino/AnimeGANv3/releases/download/v1.1.0/AnimeGANv3_Shinkai_37.onnx"],
-        "mb": 4, "title": "أنمي — أسلوب شينكاي (سماء وألوان مشرقة)", "group": "art",
+        "mb": 4, "title": "أنمي — أسلوب شينكاي (سماء وألوان مشرقة)", "short": "أنمي — أسلوب شينكاي", "group": "art",
     },
 }
 

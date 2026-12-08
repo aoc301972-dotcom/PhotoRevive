@@ -242,7 +242,7 @@ class ImageCanvas(QWidget):
             self._badge(p, r.topLeft() + QPointF(10, 10), T("الأصل"))
         else:
             p.drawPixmap(r, self.pix, QRectF(self.pix.rect()))
-            if self.compare and self.before:
+            if self.compare and self.before and self.mode == "view":
                 sx = r.left() + r.width() * self.split
                 p.save()
                 p.setClipRect(QRectF(r.left(), r.top(), sx - r.left(), r.height()))
@@ -322,7 +322,7 @@ class ImageCanvas(QWidget):
 
     # ------------------------------------------------------------------ الفأرة
     def _near_split(self, pos):
-        if not (self.compare and self.before and self.pix):
+        if not (self.compare and self.before and self.pix) or self.mode != "view":
             return False
         r = self.image_rect()
         sx = r.left() + r.width() * self.split
@@ -384,7 +384,7 @@ class ImageCanvas(QWidget):
                 self.update()
             return
         if e.button() == Qt.LeftButton:
-            if self.compare and self.before:
+            if self.compare and self.before and self.mode == "view":
                 self._drag = "split"
                 self._set_split(pos)
             else:

@@ -15,8 +15,8 @@ EN = {
     "عرض": "View", "أدوات": "Tools", "مساعدة": "Help", "الأدوات": "Tools",
     "اضغط مطولاً لرؤية الأصل": "Hold to see original", "إلغاء": "Cancel", "ترميم شامل بنقرة": "One-click restore",
     # التبويبات
-    "ترميم": "Restore", "ضبط": "Adjust", "قص وتدوير": "Crop & Rotate", "فن وكرتون": "Art & Cartoon",
-    "خلفية وإطار": "Background & Frame",
+    "ترميم": "Restore", "ضبط": "Adjust", "قص وتدوير": "Crop and Rotate", "فن وكرتون": "Art and Cartoon",
+    "خلفية وإطار": "Background and Frame",
     # الترميم
     "✦ ترميم شامل بنقرة واحدة…": "✦ One-click full restore…",
     "خدوش، بهتان، تشويش، وجوه، تلوين ورفع دقة… كل ذلك بالترتيب الصحيح":
@@ -25,14 +25,14 @@ EN = {
     "يختار البرنامج أفضل الخطوات لصورتك القديمة، ويمكنك تعديل الاختيار.":
         "The app picks the best steps for your old photo, and you can change the selection.",
     "حساسية الكشف": "Detection sensitivity", "الخدوش والبقع والغبار": "Scratches, spots and dust",
-    "كشف وتحديد": "Detect & select", "يحدد الخدوش باللون الأحمر لتراجعها قبل الإصلاح":
+    "كشف وتحديد": "Detect and select", "يحدد الخدوش باللون الأحمر لتراجعها قبل الإصلاح":
         "Marks scratches in red so you can review them before repairing", "إزالة مباشرة": "Remove now",
     "«كشف وتحديد» يلوّن الخدوش بالأحمر لتراجعها بالفرشاة، ثم اضغط «إصلاح المنطقة المحددة».":
-        "“Detect & select” paints scratches red so you can review them with the brush, then click “Repair selection”.",
+        "“Detect and select” paints scratches red so you can review them with the brush, then click “Repair selection”.",
     "🖌 فرشاة التحديد": "🖌 Selection brush", "حجم الفرشاة": "Brush size",
     "ذكي (LaMa) — للتمزق والمناطق الكبيرة": "Smart (LaMa) — tears and large areas",
     "سريع — للخدوش الرفيعة": "Fast — thin scratches", "إصلاح المنطقة المحددة": "Repair selection",
-    "مسح التحديد": "Clear selection", "إصلاح يدوي وحذف العناصر": "Manual repair & object removal",
+    "مسح التحديد": "Clear selection", "إصلاح يدوي وحذف العناصر": "Manual repair and object removal",
     "لوّن التمزق أو البقعة أو أي شيء تريد حذفه. الزر الأيمن للمسح، Ctrl + العجلة لتغيير الحجم.":
         "Paint over the tear, stain or anything you want removed. Right button erases, Ctrl + wheel changes size.",
     "GFPGAN — طبيعي ومتوازن": "GFPGAN — natural and balanced",
@@ -43,12 +43,12 @@ EN = {
     "DeOldify — ألوان حيوية (255 MB)": "DeOldify — vivid colors (255 MB)",
     "DDColor — الأكثر واقعية (980 MB)": "DDColor — most realistic (980 MB)",
     "تشبع الألوان": "Color saturation", "قوة التلوين": "Colorization strength",
-    "تلوين الصور الأبيض والأسود": "Colorize black & white photos", "تلوين الصورة": "Colorize",
+    "تلوين الصور الأبيض والأسود": "Colorize black and white photos", "تلوين الصورة": "Colorize",
     "إزالة الاصفرار (أبيض وأسود نظيف)": "Remove yellowing (clean B&W)", "أبيض وأسود نظيف": "Clean B&W",
-    "قوة إزالة التشويش": "Denoise strength", "الألوان والوضوح": "Color & clarity", "إصلاح البهتان": "Fix fading",
+    "قوة إزالة التشويش": "Denoise strength", "الألوان والوضوح": "Color and clarity", "إصلاح البهتان": "Fix fading",
     "توازن الأبيض": "White balance", "تباين محلي": "Local contrast", "زيادة الحدة": "Sharpen",
-    "إزالة التشويش والحبيبات": "Remove noise & grain", "إزالة التشويش": "Denoise",
-    "×2 — Real-ESRGAN": "×2 — Real-ESRGAN", "×4 — Real-ESRGAN": "×4 — Real-ESRGAN", "×4 — سريع وخفيف": "×4 — fast & light",
+    "إزالة التشويش والحبيبات": "Remove noise and grain", "إزالة التشويش": "Denoise",
+    "×2 — Real-ESRGAN": "×2 — Real-ESRGAN", "×4 — Real-ESRGAN": "×4 — Real-ESRGAN", "×4 — سريع وخفيف": "×4 — fast and light",
     "رفع الدقة (تكبير ذكي)": "Upscale (smart enlarge)", "رفع الدقة": "Upscale",
     "يكبّر الصورة ويضيف تفاصيل حقيقية بدل التمويه. مناسب قبل الطباعة.":
         "Enlarges the photo with real detail instead of blur. Good before printing.",
@@ -61,7 +61,7 @@ EN = {
     "انقر مرتين على أي شريط لإرجاعه للصفر.": "Double-click any slider to reset it.",
     "تطبيق": "Apply", "إعادة ضبط": "Reset", "ضبط الألوان": "Color adjustments",
     # القص
-    "تدوير وقلب": "Rotate & flip", "قلب أفقي": "Flip horizontal", "قلب رأسي": "Flip vertical", "تدوير": "Rotate",
+    "تدوير وقلب": "Rotate and flip", "قلب أفقي": "Flip horizontal", "قلب رأسي": "Flip vertical", "تدوير": "Rotate",
     "تعديل الميلان": "Straighten", "استقامة الصورة": "Straighten", "تطبيق الاستقامة": "Apply straighten",
     "حرّك الشريط حتى يستقيم الأفق أو حافة الإطار. تُقص الحواف الفارغة تلقائياً.":
         "Move the slider until the horizon or frame edge is level. Empty corners are cropped automatically.",
@@ -74,7 +74,7 @@ EN = {
     "تصحيح المنظور": "Perspective correction",
     "إذا صوّرت صورة قديمة بالجوال بزاوية مائلة: انقر على زواياها الأربع ثم «تطبيق التصحيح».":
         "If you photographed an old print with your phone at an angle: click its four corners, then “Apply correction”.",
-    "الصور الممسوحة ضوئياً": "Scanned photos", "قص وتعديل تلقائي للمسح": "Auto crop & straighten scan",
+    "الصور الممسوحة ضوئياً": "Scanned photos", "قص وتعديل تلقائي للمسح": "Auto crop and straighten scan",
     "فصل عدة صور من مسح واحد": "Split several photos from one scan",
     "إذا وضعت عدة صور على زجاج الماسح معاً، يفصلها البرنامج ويفتح كل واحدة على حدة.":
         "If you scanned several prints together, the app separates them and opens each one on its own.",
@@ -91,7 +91,7 @@ EN = {
     "كرتون كلاسيكي": "Classic cartoon", "كرتون ناعم": "Soft cartoon", "قصص مصورة (كوميكس)": "Comic book",
     "بوب آرت": "Pop art", "رسم بالرصاص": "Pencil sketch", "أقلام ملونة": "Colored pencils", "خطوط فقط": "Line art",
     "ألوان مائية": "Watercolor", "لوحة زيتية": "Oil painting", "فن البكسل 8-بت": "8-bit pixel art",
-    "بني عتيق (سيبيا)": "Sepia", "طابع قديم": "Vintage", "أبيض وأسود": "Black & white", "تفاصيل HDR": "HDR detail",
+    "بني عتيق (سيبيا)": "Sepia", "طابع قديم": "Vintage", "أبيض وأسود": "Black and white", "تفاصيل HDR": "HDR detail",
     # الخلفية والإطار
     "تمويه الخلفية (بورتريه)": "Blur background (portrait)", "خلفية شفافة (PNG)": "Transparent background (PNG)",
     "لون ثابت": "Solid color", "خلفية رمادية والشخص ملوّن": "Gray background, color subject",
@@ -129,7 +129,7 @@ EN = {
     "بعد ذلك تعمل دون إنترنت. متابعة التحميل؟": "After that it works offline. Download now?",
     "الذاكرة لا تكفي لهذه العملية. جرّب صورة أصغر أو أغلق برامج أخرى.":
         "Not enough memory for this operation. Try a smaller image or close other programs.",
-    "حدّد المنطقة أولاً بالفرشاة أو بزر «كشف وتحديد».": "Select the area first with the brush or “Detect & select”.",
+    "حدّد المنطقة أولاً بالفرشاة أو بزر «كشف وتحديد».": "Select the area first with the brush or “Detect and select”.",
     "حُدد {p}% من الصورة. راجع التحديد ثم اضغط «إصلاح المنطقة المحددة».":
         "{p}% of the photo selected. Review the selection, then click “Repair selection”.",
     "لم يُعثر على وجوه واضحة في الصورة.": "No clear faces were found in the photo.",
@@ -139,7 +139,7 @@ EN = {
         "The image is large and upscaling may take several minutes on the CPU. Continue?",
     "افتح صورة أولاً.": "Open a photo first.",
     "لم يُعثر على أكثر من صورة واحدة في المسح. جرّب «قص وتعديل تلقائي».":
-        "Only one photo was found in the scan. Try “Auto crop & straighten scan”.",
+        "Only one photo was found in the scan. Try “Auto crop and straighten scan”.",
     "فُصلت {n} صور": "Split into {n} photos",
     "ترميم شامل بنقرة واحدة": "One-click full restore", "ترميم شامل": "Full restore",
     "اختر الخطوات. ستُطبَّق بالترتيب الأنسب للصور القديمة:": "Choose the steps. They run in the best order for old photos:",
@@ -175,7 +175,7 @@ EN = {
     "استعادة الوجوه — GFPGAN 1.4 (طبيعي)": "Face restoration — GFPGAN 1.4 (natural)",
     "استعادة الوجوه — CodeFormer (للصور شديدة التلف)": "Face restoration — CodeFormer (badly damaged photos)",
     "رفع الدقة ×2 — Real-ESRGAN": "Upscale ×2 — Real-ESRGAN", "رفع الدقة ×4 — Real-ESRGAN": "Upscale ×4 — Real-ESRGAN",
-    "رفع الدقة ×4 — سريع وخفيف": "Upscale ×4 — fast & light",
+    "رفع الدقة ×4 — سريع وخفيف": "Upscale ×4 — fast and light",
     "التلوين — DeOldify (ألوان دافئة وحيوية)": "Colorization — DeOldify (warm, vivid colors)",
     "التلوين — DDColor (الأكثر واقعية، حجم كبير)": "Colorization — DDColor (most realistic, large)",
     "الملء الذكي — LaMa (إصلاح التمزق وحذف العناصر)": "Smart fill — LaMa (repair tears, remove objects)",
