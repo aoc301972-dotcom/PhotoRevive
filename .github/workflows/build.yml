@@ -61,6 +61,19 @@ jobs:
           name: screenshots
           path: shots/
 
+      - name: Publish screenshots to the 'screenshots' branch
+        if: always() && github.ref == 'refs/heads/main'
+        shell: pwsh
+        run: |
+          if (-not (Test-Path shots)) { exit 0 }
+          cd shots
+          git init -q -b screenshots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "CI screenshots $env:GITHUB_SHA"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" screenshots
+
       - name: Build exe (PyInstaller)
         run: >
           pyinstaller --noconfirm --clean --windowed

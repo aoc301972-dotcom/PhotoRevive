@@ -1807,7 +1807,11 @@ def main():
     files = [a for a in sys.argv[1:] if os.path.exists(a)]
     if files:
         w.open_paths(files)
-    sys.exit(app.exec())
+    ret = app.exec()
+    settings.save()
+    ai.unload()
+    # الخروج المباشر يتجنب أعطالاً نادرة عند تفكيك Qt وONNX Runtime في نهاية البرنامج
+    os._exit(ret)
 
 
 if __name__ == "__main__":

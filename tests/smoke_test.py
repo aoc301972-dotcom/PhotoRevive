@@ -299,10 +299,12 @@ def main():
     if a.gui:
         test_gui(img, a.shots, a.gui_ai)
     print()
+    sys.stdout.flush()
     if FAILS:
-        print("FAILED:", ", ".join(FAILS))
-        sys.exit(1)
-    print("ALL OK")
+        print("FAILED:", ", ".join(FAILS), flush=True)
+        os._exit(1)
+    print("ALL OK", flush=True)
+    os._exit(0)
 
 
 if __name__ == "__main__":
